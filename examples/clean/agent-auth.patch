@@ -1,0 +1,24 @@
+diff --git a/src/auth/session.ts b/src/auth/session.ts
+new file mode 100644
+--- /dev/null
++++ b/src/auth/session.ts
+@@ -0,0 +1,10 @@
++export function createSession(userId: string): string {
++  const stamp = Date.now();
++  return `${userId}:${stamp}`;
++}
++
++export function parseSession(token: string): string {
++  return token.split(":")[0] ?? "";
++}
+diff --git a/src/auth/session.test.ts b/src/auth/session.test.ts
+new file mode 100644
+--- /dev/null
++++ b/src/auth/session.test.ts
+@@ -0,0 +1,7 @@
++import { createSession, parseSession } from "./session";
++
++test("session round trip", () => {
++  const token = createSession("u-42");
++  expect(parseSession(token)).toBe("u-42");
++});

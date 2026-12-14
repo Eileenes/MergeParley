@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MergeParley — Parallel Agent Patch Coherence Audit</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <div class="brand"><span class="mark">MP</span><div><h1>MergeParley</h1><p>Is your agent fleet still mergeable?</p></div></div>
+    <div class="cases" id="cases">
+      <button data-case="clean">clean</button>
+      <button data-case="risky">risky</button>
+      <button data-case="broken">broken</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="ring-wrap">
+      <svg viewBox="0 0 120 120" class="ring" aria-hidden="true">
+        <circle cx="60" cy="60" r="52" class="ring-bg"></circle>
+        <circle cx="60" cy="60" r="52" class="ring-fg" id="ringArc"></circle>
+      </svg>
+      <div class="ring-label"><strong id="score">—</strong><span id="grade">—</span></div>
+    </div>
+    <div class="hero-copy">
+      <div class="verdict" id="verdict">Loading…</div>
+      <h2 id="caseName">—</h2>
+      <p id="summary">—</p>
+      <div class="chips" id="chips"></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h3>Coherence dimensions</h3>
+    <div id="dims" class="dims"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h3>Findings</h3><div class="filters" id="filters">
+      <button data-filter="all" class="on">all</button><button data-filter="error">error</button><button data-filter="warn">warn</button>
+    </div></div>
+    <div id="findings" class="findings"></div>
+  </section>
+
+  <section class="panel">
+    <h3>Audit your own patches</h3>
+    <p class="hint">Paste two or more unified diffs, separated by the line <code>=== AGENT: name ===</code>. Nothing leaves your machine.</p>
+    <textarea id="input" spellcheck="false" placeholder="=== AGENT: agent-a ===&#10;diff --git a/src/a.ts b/src/a.ts&#10;..."></textarea>
+    <div class="actions"><button id="run" class="primary">Run audit</button><span id="status"></span></div>
+  </section>
+
+  <footer>Deterministic rules · no LLM · zero runtime dependencies · <code>npx mergeparley</code></footer>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

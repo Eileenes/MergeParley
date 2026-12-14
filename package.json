@@ -1,0 +1,45 @@
+{
+  "name": "mergeparley",
+  "version": "1.0.0",
+  "description": "Coherence audit for parallel AI coding-agent patches: duplicate work, semantic conflicts and merge risks across unified diffs.",
+  "type": "module",
+  "bin": {
+    "mergeparley": "dist/cli.js"
+  },
+  "main": "dist/cli.js",
+  "files": [
+    "dist",
+    "static",
+    "examples",
+    "README.md",
+    "Dockerfile",
+    "docker-compose.yml"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run --root .",
+    "test:watch": "vitest --root .",
+    "start": "node dist/cli.js serve --port 7396",
+    "audit:clean": "node dist/cli.js --demo clean",
+    "audit:risky": "node dist/cli.js --demo risky",
+    "audit:broken": "node dist/cli.js --demo broken"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.8"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT",
+  "keywords": [
+    "agent",
+    "git",
+    "worktree",
+    "code-review",
+    "merge",
+    "ci",
+    "static-analysis"
+  ]
+}

@@ -1,0 +1,38 @@
+diff --git a/src/util/normalize.ts b/src/util/normalize.ts
+--- a/src/util/normalize.ts
++++ b/src/util/normalize.ts
+@@ -12,3 +12,3 @@ export function normalize(input: string, fallback: string) {
+-export function normalize(input: string, fallback: string) {
++export function normalize(input: string, fallback: string, strict: boolean) {
++  return strict ? input.trim() : input;
+ }
+diff --git a/src/api/client.ts b/src/api/client.ts
+--- a/src/api/client.ts
++++ b/src/api/client.ts
+@@ -20,6 +20,9 @@ function fetchUser(id: string) {
+ function fetchUser(id: string) {
+   const raw = lookup(id);
++  const headers = { "x-mode": "strict" };
++  const response = send(raw, headers);
++  return response.body;
+ }
++
++export function formatResponse(x: string) { return x; }
+diff --git a/src/util/normalize.test.ts b/src/util/normalize.test.ts
+new file mode 100644
+--- /dev/null
++++ b/src/util/normalize.test.ts
+@@ -0,0 +1,6 @@
++import { normalize } from "./normalize";
++
++test("normalize respects strict mode", () => {
++  expect(normalize("  x ", "", true)).toBe("x");
++});
+diff --git a/package.json b/package.json
+--- a/package.json
++++ b/package.json
+@@ -8,3 +8,4 @@
+   "dependencies": {
++    "left-pad": "^2.0.0",
+     "react": "^19.0.0"
+   }

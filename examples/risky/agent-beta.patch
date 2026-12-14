@@ -1,0 +1,29 @@
+diff --git a/src/api/client.ts b/src/api/client.ts
+--- a/src/api/client.ts
++++ b/src/api/client.ts
+@@ -30,4 +30,7 @@ function fetchUser(id: string) {
+ function fetchUser(id: string) {
+   const cached = cache.get(id);
++  if (cached) return cached;
++  const normalized = normalize(String(id), "");
++  return fetchRemote(normalized);
+ }
+diff --git a/src/api/format.ts b/src/api/format.ts
+new file mode 100644
+--- /dev/null
++++ b/src/api/format.ts
+@@ -0,0 +1,4 @@
++export function formatResponse(y: number) {
++  const prefix = "n:";
++  return prefix + y.toFixed(2);
++}
+diff --git a/src/api/client.test.ts b/src/api/client.test.ts
+new file mode 100644
+--- /dev/null
++++ b/src/api/client.test.ts
+@@ -0,0 +1,6 @@
++import { fetchUser } from "./client";
++
++test("fetch user returns a value", async () => {
++  await expect(fetchUser("u-1")).resolves.toBeDefined();
++});
